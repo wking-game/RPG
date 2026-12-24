@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "_comment": "Ruf je Spieler und Ort (docs/32 13.2: 0-1000, drei Stufen; 13.1: acht Handelsorte). Schwellen und Gewinne sind VORSCHLAEGE, noch nicht entschieden. Namen der zwei kleinen Siedlungen sind offen.",
+  "max_points": 1000,
+  "tier_thresholds": [ 0, 200, 600 ],
+  "gains": { "delivery": 20, "quest": 50, "bounty": 40 },
+  "places": [
+    { "id": "place_fishing_village", "name": "Fischerdorf" },
+    { "id": "place_birkenfurt", "name": "Birkenfurt" },
+    { "id": "place_eisenmark", "name": "Eisenmark" },
+    { "id": "place_frostwacht", "name": "Frostwacht" },
+    { "id": "place_aschehafen", "name": "Aschehafen" },
+    { "id": "place_capital", "name": "Hauptstadt" },
+    { "id": "place_marsh_hamlet", "name": "Siedlung in der Gezeitenmarsch" },
+    { "id": "place_forest_hamlet", "name": "Siedlung im Waldland" }
+  ]
+}

@@ -5,6 +5,8 @@
 #include "GamerCharacterData.h"
 #include "GamerPlayerState.generated.h"
 
+class UGamerReputationComponent;
+
 /**
  * The local character (per player, decision 2026-11-14), saved in Saved/Config/<Platform>/GameUserSettings.ini
  * until there is a save system. Edited in the start menu page "Charakter", sent to the server on joining.
@@ -53,6 +55,7 @@ public:
 	const TArray<FGamerStatValue>& GetStats() const { return Stats; }
 	const TArray<FName>& GetAbilities() const { return Abilities; }
 	int32 GetStat(FName Stat) const;
+	UGamerReputationComponent* GetReputation() const { return Reputation; }
 
 	/** "Ragnar, Kriegerin/Krieger · STÄ 8 GES 5 ..." (HUD, logs). */
 	FString Describe() const;
@@ -78,6 +81,10 @@ private:
 
 	UPROPERTY(Replicated)
 	bool bHasCharacter = false;
+
+	/** Reputation per place, saved per player by the save system. */
+	UPROPERTY(VisibleAnywhere)
+	TObjectPtr<UGamerReputationComponent> Reputation;
 
 	bool bStartItemsGiven = false;
 	bool bProfileSent = false;

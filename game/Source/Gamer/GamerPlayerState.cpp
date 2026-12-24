@@ -4,6 +4,7 @@
 #include "GamerCharacter.h"
 #include "GamerDataSubsystem.h"
 #include "GamerInventoryComponent.h"
+#include "GamerReputationComponent.h"
 #include "GamerSaveSubsystem.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -14,6 +15,7 @@
 
 AGamerPlayerState::AGamerPlayerState()
 {
+	Reputation = CreateDefaultSubobject<UGamerReputationComponent>(TEXT("Reputation"));
 }
 
 void AGamerPlayerState::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
