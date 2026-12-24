@@ -1,5 +1,6 @@
 #include "GamerReputation.h"
 #include "GamerDataLoader.h"
+#include "GamerReputationComponent.h"
 
 #include "Misc/AutomationTest.h"
 
@@ -37,6 +38,31 @@ bool FGamerReputationMathTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("never below 0"), Data.Add(10, -50), 0);
 	TestEqual(TEXT("never above the maximum"), Data.Add(990, 50), 1000);
 	TestEqual(TEXT("no overflow"), Data.Add(1000, MAX_int32), 1000);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGamerReputationSaveTest, "Gamer.Reputation.SaveRoundTrip",
+	EAutomationTestFlags_ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+
+bool FGamerReputationSaveTest::RunTest(const FString& Parameters)
+{
+	const FName Place(TEXT("place_birkenfurt"));
+	FGamerSaveRecord Saved;
+	Saved.SetName(TEXT("place"), Place);
+	Saved.SetInt(TEXT("points"), 250);
+	FGamerSaveRecord In;
+	In.SetRecords(TEXT("places"), { Saved });
+
+	UGamerReputationComponent* First = NewObject<UGamerReputationComponent>();
+	First->ReadSaveState(In);
+	FGamerSaveRecord Out;
+	First->WriteSaveState(Out);
+	UGamerReputationComponent* Second = NewObject<UGamerReputationComponent>();
+	Second->ReadSaveState(Out);
+
+	TestEqual(TEXT("save key"), Second->GetSaveKey(), FString(TEXT("reputation")));
+	TestEqual(TEXT("points survive"), Second->GetPoints(Place), 250);
+	TestEqual(TEXT("tier survives"), Second->GetTier(Place), 2);
 	return true;
 }
 

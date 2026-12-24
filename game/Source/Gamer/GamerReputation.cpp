@@ -66,9 +66,9 @@ bool GamerData::LoadReputation(const FString& Directory, FGamerReputationData& O
 	{
 		for (const TSharedPtr<FJsonValue>& Value : *Thresholds)
 		{
-			if (!Value.IsValid() || Value->Type != EJson::Number)
+			if (!Value.IsValid() || Value->Type != EJson::Number || FMath::FloorToDouble(Value->AsNumber()) != Value->AsNumber())
 			{
-				Top.Error(TEXT("tier_thresholds darf nur Zahlen enthalten"));
+				Top.Error(TEXT("tier_thresholds darf nur ganze Zahlen enthalten"));
 				continue;
 			}
 			const int32 Threshold = static_cast<int32>(Value->AsNumber());
