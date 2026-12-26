@@ -1,5 +1,7 @@
 # AGENTS.md – Kurzfassung für ChatGPT / Codex
 
+> **ÜBERHOLT (Hinweis vom 2026-12-26):** Diese Datei nicht als Regelgrundlage benutzen. Gültig sind die Fassungen auf Klios PC.
+
 Projekt: Open-World-Koop-Siedlungs-RPG (Wikinger/Mittelalter), Unreal Engine 5.8, Leitspiel Aska.
 Vollständige Regeln stehen in `CLAUDE.md` – sie gelten für alle Agenten.
 
